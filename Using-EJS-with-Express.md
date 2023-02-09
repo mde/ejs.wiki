@@ -69,3 +69,61 @@ app.get('/', (req, res) => {
 });
 ```
 This approach means you have to pass EJS options in every single render call, and also does not work with unsafe options like `root`.
+
+## Including components in webpage
+
+If you work on developing a web page that includes several components you don't want to copy and paste every time, or even see as part of your code, you can simply create a component-like [ejs] file and include it in your [HTML] code.
+
+Here's an example:
+```html
+<!-- navbar.ejs -->
+<nav class="navbar">
+  <ul class="navbar-blocks">
+    <% for (var i = 0; i < links.length; i++) { %>
+      <li class="nav-icon">
+        <a href="<%= links[i].href %>" class="nav-link">
+          <%= links[i].icon %>
+          <span class="link-text"><%= links[i].text %></span>
+        </a>
+      </li>
+    <% } %>
+  </ul>
+</nav>
+```
+
+Now in your main file you can simply include this [ejs] file, and it'll render when loaded from the server:
+```html
+<!-- main.ejs -->
+<HTML>
+  <head>
+    <title> Homepage </title>
+  </head>
+  <body>
+    <% include navbar.ejs %>
+    <!-- Here you can add those JS variables, because the page will render everything and find them when he loads the included file-->
+    <script>
+      const links = [
+        {
+          href: '/',
+          icon: '<svg>...</svg>',
+          text: 'Home'
+        },
+        {
+          href: 'collection',
+          icon: '<svg>...</svg>',
+          text: 'Collection'
+        },
+        {
+          href: 'live',
+          icon: '<svg>...</svg>',
+          text: 'Live'
+        }
+      ];
+    </script>
+  </body>
+</html>
+```
+
+Once the page is loaded the navbar component will be presented as if it was part of the original [HTML] code.
+
+This approach is better than using [React] because if you want a static page without too much of live-render sources expended on it - using [ejs] is the best option, as presented up here.
