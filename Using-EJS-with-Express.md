@@ -35,6 +35,10 @@ app.get('/', (req, res) => {
 
 app.listen(4000, () => console.log('Example app listening on port 4000!'));
 ```
+Here, the output will be : 
+```
+Hello FOO
+```
 
 There are a number of ways to pass specific configuration values to EJS from Express.
 
