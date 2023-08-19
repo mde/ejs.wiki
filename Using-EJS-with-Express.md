@@ -14,6 +14,15 @@ yarn add ejs
 
 In Express v4, a very basic setup using EJS would look like the following. (This assumes a `views` directory containing an `index.ejs` page.)
 
+```html
+
+<html>
+   <body>
+      Hello <% foo %>
+   </body>
+</html>
+```
+
 ```javascript
 let express = require('express');
 let app = express();
