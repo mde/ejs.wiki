@@ -18,7 +18,7 @@ In Express v4, a very basic setup using EJS would look like the following. (This
 
 <html>
    <body>
-      Hello <% foo %>
+      Hello <%= foo %>
    </body>
 </html>
 ```
