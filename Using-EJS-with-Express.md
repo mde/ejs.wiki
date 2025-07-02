@@ -95,7 +95,7 @@ Here's an example:
     <% for (var i = 0; i < links.length; i++) { %>
       <li class="nav-icon">
         <a href="<%= links[i].href %>" class="nav-link">
-          <%= links[i].icon %>
+          <%- links[i].icon %>
           <span class="link-text"><%= links[i].text %></span>
         </a>
       </li>
