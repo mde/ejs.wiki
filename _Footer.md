@@ -1,1 +1,1 @@
-Thanks for visiting our site
+Thanks for visiting our site.
