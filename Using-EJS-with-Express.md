@@ -112,7 +112,7 @@ Now in your main file you can simply include this [ejs] file, and it'll render w
     <title> Homepage </title>
   </head>
   <body>
-    <% include navbar.ejs %>
+    <%- include navbar.ejs %>
     <!-- Here you can add those JS variables, because the page will render everything and find them when he loads the included file-->
     <script>
       const links = [
